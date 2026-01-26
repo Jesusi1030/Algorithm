@@ -5,17 +5,14 @@ using namespace std;
 int main() {
 	cin.tie(nullptr)->sync_with_stdio(false);
 
-
-	vector <bool> v(246913, true);
-
-	v[0] = v[1] = false;
-
 	while (true) {
 		int n;
-		int cnt = 0;
 		cin >> n;
-		if (n == 0)
-			break;
+		if (n == 0) {
+			return 0;
+		}
+		int cnt = 0;
+		vector<bool> v(2 * n + 1, true);
 
 		for (int i = 2; i * i <= 2 * n; i++) {
 			if (v[i]) {
@@ -24,13 +21,14 @@ int main() {
 				}
 			}
 		}
-		
 		for (int i = n + 1; i <= 2 * n; i++) {
-			if (v[i])
+			if (i == 1) {
+				v[i] = false;
+			}
+			if (v[i]) {
 				cnt++;
+			}
 		}
-		
 		cout << cnt << '\n';
-
 	}
 }
